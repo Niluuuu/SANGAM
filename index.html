@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANGAM | Event Planner</title>
+<style>
+:root{--ink:#182235;--muted:#667085;--brand:#5146d8;--brand2:#796ef0;--bg:#f5f6fb;--line:#e7e9f1;--white:#fff;--good:#16865b;--warn:#b66a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#25234d,#5146d8 65%,#8a62d7);color:#fff;padding:22px max(20px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:25px;font-weight:850;letter-spacing:3px}.tag{font-size:12px;opacity:.85;letter-spacing:.4px}
+.wrap{max-width:1180px;margin:26px auto;padding:0 18px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:27px;margin:0 0 4px}h2{font-size:18px;margin:0 0 14px}p{margin:0;color:var(--muted)}
+button,.btn{border:0;border-radius:10px;background:var(--brand);color:white;padding:11px 16px;font-weight:700;cursor:pointer}
+button:hover{background:#3f36b5}.btn.secondary{background:#eeedff;color:var(--brand)}.btn.small{padding:7px 10px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat,.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 3px 12px #17255408}
+.stat small{color:var(--muted)}.num{font-size:25px;font-weight:800;margin-top:5px}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.panel{margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{background:#e9eaf3;color:#4b5265}.tab.active{background:var(--brand);color:white}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.pill{background:#eeedff;color:#5146d8;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:700}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d8dbe6;border-radius:9px;background:white;font:inherit;color:var(--ink);margin:5px 0 12px}
+label{font-size:12px;font-weight:700;color:#50596b}form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.empty{padding:22px;text-align:center;color:var(--muted);background:#fafaff;border:1px dashed #d9d9ec;border-radius:12px}
+.item-title{font-weight:750}.sub{font-size:12px;color:var(--muted)}.money{font-weight:800}
+.hidden{display:none!important}.progress{height:8px;background:#ececf5;border-radius:20px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:var(--brand);width:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}header{padding:18px}.wrap{margin:18px auto}}
+@media(max-width:440px){.grid{gap:8px}.stat{padding:13px}.num{font-size:20px}form .two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">SANGAM</div><div class="tag">CELEBRATIONS WITHOUT BOUNDARIES</div></div><div class="tag">YOUR PERSONAL EVENT PLANNER</div></header>
+<main class="wrap">
+<div class="welcome"><div><h1>Plan something memorable.</h1><p>Bring every detail of your celebration together in one place.</p></div><button onclick="openModal('eventModal')">＋ Create event</button></div>
+<div class="grid">
+ <div class="stat"><small>My events</small><div class="num" id="eventCount">0</div></div>
+ <div class="stat"><small>Total planned budget</small><div class="num" id="budgetTotal">₹0</div></div>
+ <div class="stat"><small>Recorded expenses</small><div class="num" id="spentTotal">₹0</div></div>
+ <div class="stat"><small>Guests invited</small><div class="num" id="guestTotal">0</div></div>
+</div>
+<div class="tabs">
+ <button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="tasks">Tasks</button><button class="tab" data-tab="guests">Guests</button><button class="tab" data-tab="expenses">Expenses</button><button class="tab" data-tab="vendors">Vendors</button>
+</div>
+<section id="overview" class="tabpage">
+ <div class="layout"><div class="panel"><h2>Your events</h2><div id="eventList" class="empty">No events yet. Create your first event to get started.</div></div>
+ <div class="panel"><h2>Quick actions</h2><div class="row"><span>Create an event</span><button class="btn small" onclick="openModal('eventModal')">Add</button></div><div class="row"><span>Add a task</span><button class="btn small" onclick="openModal('taskModal')">Add</button></div><div class="row"><span>Add a guest</span><button class="btn small" onclick="openModal('guestModal')">Add</button></div><div class="row"><span>Record an expense</span><button class="btn small" onclick="openModal('expenseModal')">Add</button></div><div class="row"><span>Save a vendor</span><button class="btn small" onclick="openModal('vendorModal')">Add</button></div></div></div>
+</section>
+<section id="tasks" class="tabpage hidden"><div class="panel"><div class="welcome"><div><h2>Task checklist</h2><p>Keep track of everything that needs to be done.</p></div><button onclick="openModal('taskModal')">＋ Add task</button></div><div id="taskList" class="empty">No tasks added.</div></div></section>
+<section id="guests" class="tabpage hidden"><div class="panel"><div class="welcome"><div><h2>Guest list</h2><p>Manage invitations and RSVP responses.</p></div><button onclick="openModal('guestModal')">＋ Add guest</button></div><div id="guestList" class="empty">No guests added.</div></div></section>
+<section id="expenses" class="tabpage hidden"><div class="panel"><div class="welcome"><div><h2>Budget & expenses</h2><p>Record payments and monitor your event budget.</p></div><button onclick="openModal('expenseModal')">＋ Add expense</button></div><div id="expenseList" class="empty">No expenses recorded.</div></div></section>
+<section id="vendors" class="tabpage hidden"><div class="panel"><div class="welcome"><div><h2>Vendor notebook</h2><p>Save provider contacts and enquiry notes.</p></div><button onclick="openModal('vendorModal')">＋ Add vendor</button></div><div id="vendorList" class="empty">No vendors saved.</div></div></section>
+</main>
+<footer>SANGAM · A welcoming space for every culture, community and occasion.</footer>
+
+<div id="eventModal" class="hidden"><div class="modalback" onclick="if(event.target===this)closeModal('eventModal')"><div class="panel modal"><div class="welcome"><h2>Create event</h2><button class="btn secondary small" onclick="closeModal('eventModal')">Close</button></div><form id="eventForm"><label>Event name</label><input name="name" required placeholder="e.g. Family celebration"><div class="two"><div><label>Event type</label><select name="type"><option>Wedding</option><option>Birthday</option><option>Anniversary</option><option>Engagement</option><option>Family gathering</option><option>Cultural celebration</option><option>Religious function</option><option>Corporate event</option><option>Other</option></select></div><div><label>Date</label><input name="date" type="date" required></div></div><label>Location</label><input name="location" placeholder="City / venue"><label>Planned budget (₹)</label><input name="budget" type="number" min="0" placeholder="50000"><button type="submit">Save event</button></form></div></div></div>
+<div id="taskModal" class="hidden"><div class="modalback" onclick="if(event.target===this)closeModal('taskModal')"><div class="panel modal"><div class="welcome"><h2>Add task</h2><button class="btn secondary small" onclick="closeModal('taskModal')">Close</button></div><form id="taskForm"><label>Task</label><input name="name" required placeholder="Book the venue"><div class="two"><div><label>Due date</label><input name="date" type="date"></div><div><label>Priority</label><select name="priority"><option>Normal</option><option>High</option><option>Urgent</option></select></div></div><button>Save task</button></form></div></div></div>
+<div id="guestModal" class="hidden"><div class="modalback" onclick="if(event.target===this)closeModal('guestModal')"><div class="panel modal"><div class="welcome"><h2>Add guest</h2><button class="btn secondary small" onclick="closeModal('guestModal')">Close</button></div><form id="guestForm"><label>Guest name</label><input name="name" required><div class="two"><div><label>Phone / email</label><input name="contact"></div><div><label>RSVP</label><select name="rsvp"><option>Pending</option><option>Accepted</option><option>Declined</option></select></div></div><button>Save guest</button></form></div></div></div>
+<div id="expenseModal" class="hidden"><div class="modalback" onclick="if(event.target===this)closeModal('expenseModal')"><div class="panel modal"><div class="welcome"><h2>Record expense</h2><button class="btn secondary small" onclick="closeModal('expenseModal')">Close</button></div><form id="expenseForm"><label>Description</label><input name="name" required placeholder="Venue advance"><div class="two"><div><label>Amount (₹)</label><input name="amount" type="number" min="0" required></div><div><label>Date</label><input name="date" type="date"></div></div><button>Save expense</button></form></div></div></div>
+<div id="vendorModal" class="hidden"><div class="modalback" onclick="if(event.target===this)closeModal('vendorModal')"><div class="panel modal"><div class="welcome"><h2>Save vendor</h2><button class="btn secondary small" onclick="closeModal('vendorModal')">Close</button></div><form id="vendorForm"><label>Business / contact name</label><input name="name" required><div class="two"><div><label>Service</label><select name="service"><option>Venue</option><option>Catering</option><option>Decoration</option><option>Photography</option><option>Music / DJ</option><option>Makeup</option><option>Transport</option><option>Other</option></select></div><div><label>Phone / email</label><input name="contact"></div></div><label>Notes / quote</label><input name="notes"><button>Save vendor</button></form></div></div></div>
+<style>
+.modalback{position:fixed;inset:0;background:#11182799;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}.modal{width:min(520px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0}.modal form{margin-top:8px}
+</style>
+<script>
+const storeKey='sangam_mvp_v1';
+let db=JSON.parse(localStorage.getItem(storeKey)||'{"events":[],"tasks":[],"guests":[],"expenses":[],"vendors":[]}');
+const save=()=>{localStorage.setItem(storeKey,JSON.stringify(db));render()};
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function openModal(id){document.getElementById(id).classList.remove('hidden')}
+function closeModal(id){document.getElementById(id).classList.add('hidden')}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tabpage').forEach(x=>x.classList.add('hidden'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.remove('hidden')}));
+function bind(form,modal,collection,mapper){document.getElementById(form).addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));db[collection].push({id:Date.now(),...mapper(d)});e.target.reset();closeModal(modal);save()})}
+bind('eventForm','eventModal','events',d=>({...d,budget:Number(d.budget||0)}));
+bind('taskForm','taskModal','tasks',d=>({...d,done:false}));
+bind('guestForm','guestModal','guests',d=>d);
+bind('expenseForm','expenseModal','expenses',d=>({...d,amount:Number(d.amount||0)}));
+bind('vendorForm','vendorModal','vendors',d=>d);
+function removeItem(c,id){db[c]=db[c].filter(x=>x.id!==id);save()}
+function render(){
+ document.getElementById('eventCount').textContent=db.events.length;
+ document.getElementById('budgetTotal').textContent=money(db.events.reduce((s,x)=>s+x.budget,0));
+ document.getElementById('spentTotal').textContent=money(db.expenses.reduce((s,x)=>s+x.amount,0));
+ document.getElementById('guestTotal').textContent=db.guests.length;
+ const list=(id,items,empty,fn)=>{document.getElementById(id).innerHTML=items.length?items.map(fn).join(''):empty};
+ list('eventList',db.events,'No events yet. Create your first event to get started.',x=>`<div class="row"><div><div class="item-title">${esc(x.name)}</div><div class="sub">${esc(x.type)} · ${esc(x.date)} · ${esc(x.location)}</div><div class="sub">Budget: ${money(x.budget)}</div></div><button class="btn secondary small" onclick="removeItem('events',${x.id})">Delete</button></div>`);
+ list('taskList',db.tasks,'No tasks added.',x=>`<div class="row"><div><label><input style="width:auto;margin:0 8px 0 0" type="checkbox" ${x.done?'checked':''} onchange="toggleTask(${x.id})">${esc(x.name)}</label><div class="sub">${esc(x.date||'No due date')} · ${esc(x.priority)}</div></div><button class="btn secondary small" onclick="removeItem('tasks',${x.id})">Delete</button></div>`);
+ list('guestList',db.guests,'No guests added.',x=>`<div class="row"><div><div class="item-title">${esc(x.name)}</div><div class="sub">${esc(x.contact)} · RSVP: ${esc(x.rsvp)}</div></div><button class="btn secondary small" onclick="removeItem('guests',${x.id})">Delete</button></div>`);
+ list('expenseList',db.expenses,'No expenses recorded.',x=>`<div class="row"><div><div class="item-title">${esc(x.name)}</div><div class="sub">${esc(x.date||'Date not set')}</div></div><span class="money">${money(x.amount)}</span><button class="btn secondary small" onclick="removeItem('expenses',${x.id})">Delete</button></div>`);
+ list('vendorList',db.vendors,'No vendors saved.',x=>`<div class="row"><div><div class="item-title">${esc(x.name)} <span class="pill">${esc(x.service)}</span></div><div class="sub">${esc(x.contact)} · ${esc(x.notes)}</div></div><button class="btn secondary small" onclick="removeItem('vendors',${x.id})">Delete</button></div>`);
+}
+function toggleTask(id){const t=db.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()}
+render();
+</script>
+</body></html>
